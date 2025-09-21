@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 👈 Hace que sea responsivo -->
   <title>Flores Amarillas para Ti 💛</title>
   <style>
     body {
@@ -11,45 +12,59 @@
       color: #333;
       margin: 0;
       padding: 0;
-      overflow: hidden;
+      overflow-x: hidden; /* 👈 Evita scroll horizontal en móviles */
     }
+
     .container {
-      margin-top: 50px;
+      margin-top: 40px;
+      padding: 0 15px; /* 👈 Espaciado lateral en pantallas pequeñas */
       position: relative;
       z-index: 2;
     }
-    img {
-      width: 250px;
-      border-radius: 15px;
-      margin: 20px 0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    h1 {
+      color: #e3a600;
+      font-size: 2rem; /* 👈 Se ajusta en móviles */
     }
+
+    p {
+      font-size: 1.1rem;
+    }
+
+    img {
+      width: 100%;
+      max-width: 280px; /* 👈 Nunca pasa de este tamaño */
+      border-radius: 15px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: block;
+    }
+
     button {
       background: #ffd700;
       color: #333;
       border: none;
       padding: 12px 25px;
       border-radius: 30px;
-      font-size: 18px;
+      font-size: 1rem;
       cursor: pointer;
       transition: 0.3s;
     }
+
     button:hover {
       background: #ffbf00;
       transform: scale(1.05);
-    }
-    h1 {
-      color: #e3a600;
     }
 
     /* Textos flotantes */
     .floating-text {
       position: absolute;
-      font-size: 20px;
+      font-size: 18px;
       color: red;
       font-weight: bold;
       animation: floatUp 3s linear forwards;
       opacity: 0.8;
+      white-space: nowrap;
     }
 
     @keyframes floatUp {
@@ -60,6 +75,34 @@
       to {
         transform: translateY(-200px);
         opacity: 0;
+      }
+    }
+
+    /* 📱 Ajustes para pantallas pequeñas */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+      button {
+        width: 90%;
+        max-width: 300px;
+        font-size: 1rem;
+      }
+    }
+
+    /* 📱 Extra pequeño (celulares chicos) */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      p {
+        font-size: 0.95rem;
+      }
+      .floating-text {
+        font-size: 16px;
       }
     }
   </style>
@@ -79,15 +122,15 @@
       "Eres mi razón de sonreír 🌸",
       "Gracias por existir en mi vida ✨",
       "Siempre serás mi todo 💕",
-      "Felicidades, aquí están tus flores amarillas tal ves no sean fisicas pero pronto lo seran amor💛"
+      "Felicidades, aquí están tus flores amarillas tal vez no sean físicas pero pronto lo serán amor💛"
     ];
 
     const imagenes = [
-      "te amo.png", // 🔽 Aquí puedes cambiar por otra imagen si quieres
-      "Para ti.jpg", // si tienes más imágenes ponlas aquí
+      "te amo.png",
+      "Para ti.jpg",
       "eres todo para mi.png", 
       "Amor.webp", 
-      "flores amarillas.webp"  // al final saldrán las flores amarillas
+      "flores amarillas.webp"
     ];
 
     let index = 0;
@@ -95,20 +138,17 @@
     const imagenEl = document.getElementById("imagen");
     const botonEl = document.getElementById("boton");
 
-    // Función para crear textos flotantes
     function crearTextoFlotante(texto) {
       const span = document.createElement("span");
       span.className = "floating-text";
       span.textContent = texto;
       document.body.appendChild(span);
 
-      // Posición aleatoria
-      const x = Math.random() * window.innerWidth;
+      const x = Math.random() * (window.innerWidth - 100);
       const y = window.innerHeight - 100;
       span.style.left = `${x}px`;
       span.style.top = `${y}px`;
 
-      // Eliminar el texto después de la animación
       setTimeout(() => {
         span.remove();
       }, 3000);
