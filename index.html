@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas para Ti 💛</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      text-align: center;
+      background: #fff8e7;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .container {
+      margin-top: 50px;
+      position: relative;
+      z-index: 2;
+    }
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button {
+      background: #ffd700;
+      color: #333;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffbf00;
+      transform: scale(1.05);
+    }
+    h1 {
+      color: #e3a600;
+    }
+
+    /* Textos flotantes */
+    .floating-text {
+      position: absolute;
+      font-size: 20px;
+      color: red;
+      font-weight: bold;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-200px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💛 Para ti, mi amor 💛</h1>
+    <p id="mensaje">Tengo algo especial para ti...</p>
+    <img id="imagen" src="flores amarillas.webp" alt="Sorpresa">
+    <br>
+    <button id="boton">Haz clic aquí 💛</button>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Te amo con todo mi corazón ❤️",
+      "Eres mi razón de sonreír 🌸",
+      "Gracias por existir en mi vida ✨",
+      "Siempre serás mi todo 💕",
+      "Felicidades, aquí están tus flores amarillas tal ves no sean fisicas pero pronto lo seran amor💛"
+    ];
+
+    const imagenes = [
+      "te amo.png", // 🔽 Aquí puedes cambiar por otra imagen si quieres
+      "Para ti.jpg", // si tienes más imágenes ponlas aquí
+      "eres todo para mi.png", 
+      "Amor.webp", 
+      "flores amarillas.webp"  // al final saldrán las flores amarillas
+    ];
+
+    let index = 0;
+    const mensajeEl = document.getElementById("mensaje");
+    const imagenEl = document.getElementById("imagen");
+    const botonEl = document.getElementById("boton");
+
+    // Función para crear textos flotantes
+    function crearTextoFlotante(texto) {
+      const span = document.createElement("span");
+      span.className = "floating-text";
+      span.textContent = texto;
+      document.body.appendChild(span);
+
+      // Posición aleatoria
+      const x = Math.random() * window.innerWidth;
+      const y = window.innerHeight - 100;
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+
+      // Eliminar el texto después de la animación
+      setTimeout(() => {
+        span.remove();
+      }, 3000);
+    }
+
+    botonEl.addEventListener("click", () => {
+      index++;
+      if (index < mensajes.length) {
+        mensajeEl.textContent = mensajes[index];
+        imagenEl.src = imagenes[index];
+        crearTextoFlotante("Te amo ❤️");
+
+        if (index === mensajes.length - 1) {
+          botonEl.textContent = "💛 Ver tus flores 💛";
+        }
+      } else {
+        botonEl.style.display = "none";
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => crearTextoFlotante("Te amo 💛"), i * 300);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
